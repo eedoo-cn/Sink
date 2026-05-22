@@ -149,14 +149,9 @@ export function useAccessLog(event: H3Event) {
     longitude: Number(cf?.longitude || getHeader(event, 'cf-iplongitude') || 0),
   }
 
-  if (process.env.NODE_ENV === 'production') {
-    return env.ANALYTICS.writeDataPoint({
-      indexes: [link.id], // only one index
-      blobs: logs2blobs(accessLogs),
-      doubles: logs2doubles(accessLogs),
-    })
-  }
-
-  console.log('access logs:', accessLogs, logs2blobs(accessLogs), logs2doubles(accessLogs), { ...blobs2logs(logs2blobs(accessLogs)), ...doubles2logs(logs2doubles(accessLogs)) })
-  return Promise.resolve()
+  return env.ANALYTICS.writeDataPoint({
+    indexes: [link.id], // only one index
+    blobs: logs2blobs(accessLogs),
+    doubles: logs2doubles(accessLogs),
+  })
 }
